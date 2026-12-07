@@ -1,0 +1,65 @@
+{
+  "duration_s": 32.2,
+  "workers": 32,
+  "accounts": 10,
+  "requests_ok": 290,
+  "completed": 290,
+  "rejected": 0,
+  "failed_after_resends": 1,
+  "client_errors_4xx": 0,
+  "client_resends": 1,
+  "server_txn_retries": 11,
+  "idempotent_replays": 0,
+  "throughput_tps": 9.0,
+  "latency_ms": {
+    "p50": 1763.9,
+    "p95": 11343.9,
+    "p99": 18447.9,
+    "max": 21596.0
+  },
+  "requests_by_gateway_node": {
+    "1": 68,
+    "2": 69,
+    "3": 84,
+    "4": 69
+  },
+  "node_metric_deltas": {
+    "1": {
+      "sql_query_count": 572.0,
+      "sql_txn_commit_count": 68.0,
+      "exec_success": 23278.0
+    },
+    "2": {
+      "sql_query_count": 586.0,
+      "sql_txn_commit_count": 70.0,
+      "exec_success": 4373.0
+    },
+    "3": {
+      "sql_query_count": 689.0,
+      "sql_txn_commit_count": 84.0,
+      "exec_success": 21240.0
+    },
+    "4": {
+      "sql_query_count": 580.0,
+      "sql_txn_commit_count": 69.0,
+      "exec_success": 2095.0
+    }
+  },
+  "events": [],
+  "audit_after": {
+    "consistent": true,
+    "accounts": 1000,
+    "total_balance": "10000000.00",
+    "total_opening_balance": "10000000.00",
+    "ledger_sum": "0.00",
+    "ledger_rows": 52882,
+    "transfers": {
+      "COMPLETED": 26441
+    },
+    "negative_balances": 0,
+    "accounts_not_matching_ledger": 0,
+    "completed_transfers_without_2_legs": 0,
+    "attempts": 1,
+    "gateway_node": 4
+  }
+}

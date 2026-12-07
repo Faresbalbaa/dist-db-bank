@@ -1,0 +1,78 @@
+{
+  "duration_s": 200.4,
+  "workers": 24,
+  "accounts": 1000,
+  "requests_ok": 12960,
+  "completed": 12633,
+  "rejected": 327,
+  "failed_after_resends": 0,
+  "unfinished_at_stop": 0,
+  "client_errors_4xx": 0,
+  "client_resends": 0,
+  "server_txn_retries": 24,
+  "idempotent_replays": 1,
+  "throughput_tps": 64.7,
+  "latency_ms": {
+    "p50": 336.2,
+    "p95": 638.0,
+    "p99": 847.4,
+    "max": 5555.4
+  },
+  "requests_by_gateway_node": {
+    "1": 4287,
+    "2": 1215,
+    "3": 3694,
+    "4": 3764
+  },
+  "node_metric_deltas": {
+    "1": {
+      "sql_query_count": 39263.0,
+      "sql_txn_commit_count": 4373.0,
+      "exec_success": 60524.0
+    },
+    "2": {
+      "sql_query_count": -35903.0,
+      "sql_txn_commit_count": -4132.0,
+      "exec_success": -107229.0
+    },
+    "3": {
+      "sql_query_count": 33901.0,
+      "sql_txn_commit_count": 3775.0,
+      "exec_success": 163020.0
+    },
+    "4": {
+      "sql_query_count": 34470.0,
+      "sql_txn_commit_count": 3844.0,
+      "exec_success": 159171.0
+    }
+  },
+  "events": [
+    {
+      "t": 40.4,
+      "action": "kill",
+      "service": "roach2"
+    },
+    {
+      "t": 150.4,
+      "action": "start",
+      "service": "roach2"
+    }
+  ],
+  "audit_after": {
+    "consistent": true,
+    "accounts": 1209,
+    "total_balance": "10411105.00",
+    "total_opening_balance": "10411105.00",
+    "ledger_sum": "0.00",
+    "ledger_rows": 53492,
+    "transfers": {
+      "COMPLETED": 26746,
+      "REJECTED": 765
+    },
+    "negative_balances": 0,
+    "accounts_not_matching_ledger": 0,
+    "completed_transfers_without_2_legs": 0,
+    "attempts": 1,
+    "gateway_node": 3
+  }
+}

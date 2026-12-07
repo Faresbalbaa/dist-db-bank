@@ -1,0 +1,88 @@
+# 4-node CockroachDB v23.1 cluster behind HAProxy, plus the banking API.
+#
+#   docker compose up -d            start everything
+#   docker compose down             stop
+#   docker compose down -v          stop and wipe all data
+#
+# Apps connect to HAProxy on localhost:26257; HAProxy round-robins across
+# the healthy nodes and drops a node within ~4s of it failing its health check.
+
+x-roach: &roach
+  image: cockroachdb/cockroach:v23.1.28
+  restart: unless-stopped
+
+services:
+  roach1:
+    <<: *roach
+    hostname: roach1
+    command: start --insecure --join=roach1,roach2,roach3,roach4 --advertise-addr=roach1 --cache=.25 --max-sql-memory=.25 --locality=zone=a
+    ports:
+      - "26258:26257"   # direct SQL access to this node (debugging)
+      - "8080:8080"     # DB Console (admin UI)
+    volumes:
+      - roach1-data:/cockroach/cockroach-data
+
+  roach2:
+    <<: *roach
+    hostname: roach2
+    command: start --insecure --join=roach1,roach2,roach3,roach4 --advertise-addr=roach2 --cache=.25 --max-sql-memory=.25 --locality=zone=b
+    ports:
+      - "26259:26257"
+      - "8081:8080"
+    volumes:
+      - roach2-data:/cockroach/cockroach-data
+
+  roach3:
+    <<: *roach
+    hostname: roach3
+    command: start --insecure --join=roach1,roach2,roach3,roach4 --advertise-addr=roach3 --cache=.25 --max-sql-memory=.25 --locality=zone=c
+    ports:
+      - "26260:26257"
+      - "8082:8080"
+    volumes:
+      - roach3-data:/cockroach/cockroach-data
+
+  roach4:
+    <<: *roach
+    hostname: roach4
+    command: start --insecure --join=roach1,roach2,roach3,roach4 --advertise-addr=roach4 --cache=.25 --max-sql-memory=.25 --locality=zone=d
+    ports:
+      - "26261:26257"
+      - "8083:8080"
+    volumes:
+      - roach4-data:/cockroach/cockroach-data
+
+  # One-shot: initialises the cluster the first time (harmless "already
+  # initialized" error on later runs).
+  init:
+    image: cockroachdb/cockroach:v23.1.28
+    command: init --insecure --host=roach1
+    depends_on: [roach1, roach2, roach3, roach4]
+    restart: "no"
+
+  haproxy:
+    image: haproxy:3.4
+    restart: unless-stopped
+    ports:
+      - "26257:26257"   # apps connect here
+      - "8404:8404"     # HAProxy stats page
+    volumes:
+      - ./haproxy/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro
+    depends_on: [roach1, roach2, roach3, roach4]
+
+  # REST API (optional: you can also run it on the host, see README)
+  api:
+    build: ./app
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://root@haproxy:26257/bank?sslmode=disable&application_name=bank-api
+    ports:
+      - "8000:8000"
+    depends_on: [haproxy]
+    profiles: ["api"]
+
+volumes:
+  roach1-data:
+  roach2-data:
+  roach3-data:
+  roach4-data:

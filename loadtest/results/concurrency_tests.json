@@ -1,0 +1,65 @@
+[
+  {
+    "test": "T1 idempotency storm",
+    "requests": 50,
+    "applied": 1,
+    "replays": 49,
+    "balance_from": "925.00",
+    "balance_to": "75.00",
+    "ledger_entries_from": 1,
+    "expected": "applied=1, replays=49, 925.00 / 75.00, 1 ledger entry",
+    "pass": true
+  },
+  {
+    "test": "T2 overdraft race",
+    "requests": 40,
+    "completed": 10,
+    "rejected_insufficient_funds": 30,
+    "server_retries": 0,
+    "balance_from": "0.00",
+    "balance_to": "100.00",
+    "expected": "10 completed, 30 rejected, 0.00 / 100.00",
+    "pass": true
+  },
+  {
+    "test": "T3 concurrent inserts",
+    "customers_created": 200,
+    "accounts_created": 200,
+    "seconds": 1.4,
+    "same_account_id_requests": 30,
+    "same_account_id_rows_created": 1,
+    "expected": "200 distinct customers and accounts; duplicate-id create -> 1 row",
+    "pass": true
+  },
+  {
+    "test": "T4 hot-spot contention",
+    "transfers": 1200,
+    "completed": 1200,
+    "server_retries": 1,
+    "max_attempts": 2,
+    "seconds": 42.2,
+    "tps": 28.5,
+    "sum_of_balances": "400000.00",
+    "expected_sum": "400000.00",
+    "pass": true
+  },
+  {
+    "test": "Bank-wide audit",
+    "consistent": true,
+    "accounts": 1209,
+    "total_balance": "10411105.00",
+    "total_opening_balance": "10411105.00",
+    "ledger_sum": "0.00",
+    "ledger_rows": 2422,
+    "transfers": {
+      "COMPLETED": 1211,
+      "REJECTED": 30
+    },
+    "negative_balances": 0,
+    "accounts_not_matching_ledger": 0,
+    "completed_transfers_without_2_legs": 0,
+    "attempts": 1,
+    "gateway_node": 3,
+    "pass": true
+  }
+]
