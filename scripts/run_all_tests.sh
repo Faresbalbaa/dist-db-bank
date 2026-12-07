@@ -10,7 +10,7 @@ mkdir -p "$R"
 
 echo "== 0. reset database"
 docker compose exec -T roach1 ./cockroach sql --insecure -e "DROP DATABASE IF EXISTS bank CASCADE" >/dev/null
-./scripts/setup_db.sh > "$R/setup.log" 2>&1
+bash scripts/setup_db.sh > "$R/setup.log" 2>&1
 sleep 20   # let the scattered leases settle
 
 echo "== 1. concurrent insertion tests"
