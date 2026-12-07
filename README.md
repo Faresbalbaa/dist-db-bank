@@ -41,7 +41,7 @@ Requirements: Docker (with compose), Python 3.10+.
 
 ```bash
 docker compose up -d                       # 4 nodes + HAProxy
-./scripts/setup_db.sh                      # schema + seed data + range distribution
+bash scripts/setup_db.sh                    # schema + seed data + range distribution
 pip install -r app/requirements.txt
 uvicorn app.api:app --port 8000 --workers 2    # REST API  (or: docker compose --profile api up -d --build)
 ```
@@ -108,7 +108,7 @@ python -m app.cli watch <from> <to>        # one transfer every second, prints t
 ## Tests
 
 ```bash
-./scripts/run_all_tests.sh   # needs the cluster + API running; ~12 minutes
+bash scripts/run_all_tests.sh   # needs the cluster + API running; ~12 minutes
 ```
 
 Or individually:
